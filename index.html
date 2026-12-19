@@ -37,6 +37,10 @@ footer span{display:inline-block;background:#e63946;border-radius:9px;padding:9p
 .categorias button.ativo{background:#2e3192;color:#fff}
 .contagem{max-width:1000px;margin:auto;padding:0 14px 10px;font-weight:800;color:#444}
 .vazio{grid-column:1/-1;background:#fff;border-radius:12px;padding:28px;text-align:center;font-size:17px;font-weight:800;line-height:1.5}
+.vazio button,.vazio a{display:block;width:100%;max-width:320px;margin:12px auto 0;padding:14px;border-radius:12px;font-size:16px;font-weight:900;text-decoration:none;cursor:pointer}
+.vazio button{background:#2e3192;color:#fff;border:0}
+.vazio a{background:#0a9b3a;color:#fff}
+.limparPedido{width:100%;background:none;color:#b3001b;border:0;padding:12px;font-size:15px;font-weight:900;cursor:pointer}
 
 .ofertaTag{display:inline-block;background:#e63946;color:#fff;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:900;margin-top:6px}
 .de{color:#888;text-decoration:line-through;font-size:13px;font-weight:800}
@@ -107,6 +111,7 @@ footer span{display:inline-block;background:#e63946;border-radius:9px;padding:9p
 <div class="total"><span>Total</span><span id="totalCarrinho">R$ 0,00</span></div>
 <button class="finalizar" id="finalizar" type="button">Finalizar no WhatsApp</button>
 <button class="fechar" id="fecharCarrinho" type="button">Continuar escolhendo</button>
+<button class="limparPedido" id="limparPedido" type="button">Limpar meu pedido</button>
 </section>
 <div id="detalheFundo"></div><section id="detalhe" aria-label="Produto"></section>
 <script>
@@ -179,7 +184,7 @@ function render(){
     }).join('')+'</div><p class="slideDica">Arraste para o lado para ver mais ofertas →</p></section>';
   }
   if(!lista.length){
-    document.getElementById('grade').innerHTML='<div class="vazio">Nenhum produto encontrado.<br>Tente outra palavra ou o código do produto.</div>';
+    document.getElementById('grade').innerHTML='<div class="vazio">Não achei esse produto. 😕<br>Tente outra palavra ou o código.<button type="button" onclick="limparPesquisa()">🔎 Limpar pesquisa e ver tudo</button><a href="https://puffin-g5mghh.canva.link/contato-angico" target="_blank" rel="noopener">💬 Chamar um vendedor</a></div>';
   } else {
     var html='';
     lista.forEach(function(x,n){
@@ -200,11 +205,14 @@ document.getElementById('categorias').addEventListener('click',function(e){
   document.querySelectorAll('#categorias button').forEach(function(x){x.classList.toggle('ativo',x===b);});
   render();
 });
+function limparPesquisa(){document.getElementById('busca').value='';categoriaAtual='Todos';document.querySelectorAll('#categorias button').forEach(function(x){x.classList.toggle('ativo',x.dataset.cat==='Todos');});render();window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('busca').addEventListener('input',render);
 render();
 
 var WHATSAPP_LOJA='5563999136819';
 var carrinho={};
+try{var salvo=JSON.parse(localStorage.getItem('gold-pedido-v1')||'{}');Object.keys(salvo).forEach(function(c){var q=parseInt(salvo[c],10);if(itemPorCodigo(c)&&q>0)carrinho[c]=q;});}catch(e){}
+function salvarPedido(){try{localStorage.setItem('gold-pedido-v1',JSON.stringify(carrinho));}catch(e){}}
 function precoNumero(v){return parseFloat(String(v).replace('.','').replace(',','.'))||0;}
 function dinheiro(v){return 'R$ '+v.toFixed(2).replace('.',',');}
 function itemPorCodigo(cod){var n=parseInt(cod,10)-1001;return itens[n];}
@@ -228,6 +236,7 @@ function adicionar(cod){carrinho[cod]=(carrinho[cod]||0)+1;atualizarCarrinho();}
 function mudarQtd(cod,delta){carrinho[cod]=(carrinho[cod]||0)+delta;if(carrinho[cod]<=0)delete carrinho[cod];atualizarCarrinho();}
 function removerItem(cod){delete carrinho[cod];atualizarCarrinho();}
 function atualizarCarrinho(){
+  salvarPedido();
   var cods=Object.keys(carrinho);
   var qtd=cods.reduce(function(t,c){return t+carrinho[c];},0);
   var total=cods.reduce(function(t,c){return t+precoNumero(itemPorCodigo(c)[3])*carrinho[c];},0);
@@ -243,6 +252,7 @@ function abrirFechar(abrir){
   document.getElementById('painel').style.display=abrir?'block':'none';
 }
 document.getElementById('abrirCarrinho').addEventListener('click',function(){abrirFechar(true);});
+document.getElementById('limparPedido').addEventListener('click',function(){if(!Object.keys(carrinho).length)return;if(confirm('Limpar todo o seu pedido?')){carrinho={};atualizarCarrinho();}});
 document.getElementById('fecharCarrinho').addEventListener('click',function(){abrirFechar(false);});
 document.getElementById('fundo').addEventListener('click',function(){abrirFechar(false);});
 document.getElementById('finalizar').addEventListener('click',function(){

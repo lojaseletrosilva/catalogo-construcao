@@ -76,6 +76,16 @@ footer span{display:inline-block;background:#e63946;border-radius:9px;padding:9p
 <main class="grade" id="grade"></main>
 <p class="exemplo">Exemplo de layout — produtos e preços ilustrativos</p>
 <footer>GOLD ELÉTRICA<br>CHAME UM VENDEDOR NO ZAP<br><span>CLIQUE AQUI!</span></footer>
+<button class="carrinhoBtn" id="abrirCarrinho" type="button">🛒 Meu pedido (0)</button>
+<div class="fundo" id="fundo"></div>
+<section class="painel" id="painel" aria-label="Meu pedido">
+<h2>🛒 Meu pedido</h2>
+<p class="dica">Confira os itens. Ao finalizar, a lista vai para o WhatsApp da loja.</p>
+<div id="listaCarrinho"></div>
+<div class="total"><span>Total</span><span id="totalCarrinho">R$ 0,00</span></div>
+<button class="finalizar" id="finalizar" type="button">Finalizar no WhatsApp</button>
+<button class="fechar" id="fecharCarrinho" type="button">Continuar escolhendo</button>
+</section>
 <script>
 var itens=[
 ["🔩","Parafuso Sextavado","1/4 x 2 polegadas","0,89","unidade","Ferramentas"],
@@ -208,14 +218,4 @@ document.getElementById('finalizar').addEventListener('click',function(){
 });
 atualizarCarrinho();
 </script>
-<button class="carrinhoBtn" id="abrirCarrinho" type="button">🛒 Meu pedido (0)</button>
-<div class="fundo" id="fundo"></div>
-<section class="painel" id="painel" aria-label="Meu pedido">
-<h2>🛒 Meu pedido</h2>
-<p class="dica">Confira os itens. Ao finalizar, a lista vai para o WhatsApp da loja.</p>
-<div id="listaCarrinho"></div>
-<div class="total"><span>Total</span><span id="totalCarrinho">R$ 0,00</span></div>
-<button class="finalizar" id="finalizar" type="button">Finalizar no WhatsApp</button>
-<button class="fechar" id="fecharCarrinho" type="button">Continuar escolhendo</button>
-</section>
 </body></html>

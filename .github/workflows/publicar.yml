@@ -1,0 +1,18 @@
+name: Publicar catalogo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear para index.html
+        run: |
+          mv -f categorias-piloto-fachada.html index.html
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publica catalogo Gold Eletrica como index.html - 1296 itens"
+          git push origin HEAD:main

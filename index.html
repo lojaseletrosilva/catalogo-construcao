@@ -171,7 +171,7 @@ function filtrar(){
   });
 }
 function card(i){
-  return '<article class="item" onclick="abrirProduto(\''+i[0]+'\')"><div class="foto">'+i[6]+'</div><div class="cod">CÓD. '+i[0]+' • '+esc(i[5])+'</div><div class="nome">'+esc(i[1])+'</div>'+(i[9]&&i[9]!==i[1]?'<div class="descricaoCompleta"><strong>Descrição completa</strong>'+esc(i[9])+'</div>':'')+(i[7]?'<div class="nota">🎨 '+esc(i[7])+'</div>':'')+'<div class="preco"><small>R$</small> '+i[2]+'</div><div class="unidade">'+esc(i[3])+'</div><button class="botao" type="button" onclick="event.stopPropagation();adicionar(\''+i[0]+'\')">🛒 Adicionar ao pedido</button></article>';
+  return '<article class="item" onclick="abrirProduto(\''+i[0]+'\')"><div class="foto">'+i[6]+'</div><div class="cod">CÓD. '+i[0]+' • '+esc(i[5])+'</div><div class="nome">'+esc(i[1])+'</div>'+(i[7]?'<div class="nota">🎨 '+esc(i[7])+'</div>':'')+'<div class="preco"><small>R$</small> '+i[2]+'</div><div class="unidade">'+esc(i[3])+'</div><button class="botao" type="button" onclick="event.stopPropagation();adicionar(\''+i[0]+'\')">🛒 Adicionar ao pedido</button></article>';
 }
 function render(){
   var lista=filtrar();
@@ -232,7 +232,7 @@ function compartilhar(cod){
 }
 function abrirProduto(cod){
   var i=itemPorCodigo(cod);
-  document.getElementById('detalhe').innerHTML='<button class="fechar" type="button" onclick="fecharProduto()">×</button><div class="foto">'+i[6]+'</div><div class="cod">CÓD. '+cod+' • '+esc(i[4])+' • '+esc(i[5])+'</div><div class="nome">'+esc(i[1])+'</div>'+(i[7]?'<div class="nota">🎨 '+esc(i[7])+'</div>':'')+'<div class="preco">R$ '+i[2]+'</div><div class="parc">'+esc(i[3])+'</div><button class="botao" type="button" onclick="adicionar(\''+cod+'\');fecharProduto()">🛒 Adicionar ao pedido</button><button class="compartilhar" type="button" onclick="compartilhar(\''+cod+'\')">↗ Compartilhar</button>';
+  document.getElementById('detalhe').innerHTML='<button class="fechar" type="button" onclick="fecharProduto()">×</button><div class="foto">'+i[6]+'</div><div class="cod">CÓD. '+cod+' • '+esc(i[4])+' • '+esc(i[5])+'</div><div class="nome">'+esc(i[1])+'</div>'+(i[9]&&i[9]!==i[1]?'<div class="descricaoCompleta"><strong>Descrição completa</strong>'+esc(i[9])+'</div>':'')+(i[7]?'<div class="nota">🎨 '+esc(i[7])+'</div>':'')+'<div class="preco">R$ '+i[2]+'</div><div class="parc">'+esc(i[3])+'</div><button class="botao" type="button" onclick="adicionar(\''+cod+'\');fecharProduto()">🛒 Adicionar ao pedido</button><button class="compartilhar" type="button" onclick="compartilhar(\''+cod+'\')">↗ Compartilhar</button>';
   document.getElementById('detalheFundo').style.display='block';
   document.getElementById('detalhe').style.display='block';
 }

@@ -166,7 +166,7 @@ function render(){
     document.getElementById('grade').innerHTML=html;
   }
 }
-var cats=['Todos'].concat(itens.map(function(i){return i[5];}).filter(function(c,n,a){return a.indexOf(c)===n;})).concat(['Ofertas']);
+var cats=['Todos','Ofertas'].concat(itens.map(function(i){return i[5];}).filter(function(c,n,a){return a.indexOf(c)===n;}));
 document.getElementById('categorias').innerHTML=cats.map(function(c){
   return '<button type="button" data-cat="'+c+'" class="'+(c==='Todos'?'ativo':'')+'">'+c+'</button>';
 }).join('');

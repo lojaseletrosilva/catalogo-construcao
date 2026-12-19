@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo — Catálogo Material de Construção</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#f2f2f2;color:#14213d}
+header{background:#0b2a6b;color:#fff;padding:22px 16px;text-align:center}
+header .loja{font-size:14px;font-weight:700;letter-spacing:.18em;color:#ffd34d}
+header h1{font-size:34px;line-height:1.05;margin:6px 0}
+header p{font-size:16px;font-weight:700}
+.aviso{background:#fff;color:#b3001b;font-weight:900;text-align:center;padding:11px;margin:12px;border-radius:10px;font-size:16px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px 12px;max-width:1000px;margin:auto}
+@media(max-width:640px){.grade{grid-template-columns:repeat(2,1fr)}header h1{font-size:27px}}
+.item{background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.foto{font-size:58px;line-height:1.25;background:#eef3ff;border-radius:10px;padding:10px 0}
+.cod{font-size:11px;color:#777;font-weight:700;margin-top:8px}
+.nome{font-size:15px;font-weight:900;line-height:1.25;min-height:38px}
+.spec{font-size:12px;color:#444;font-weight:700;margin:3px 0}
+.preco{color:#0b2a6b;font-size:27px;font-weight:900;margin-top:auto}
+.preco small{font-size:12px}
+.parc{font-size:12px;font-weight:700;color:#333}
+.botao{margin-top:9px;background:#0a9b3a;color:#fff;border-radius:8px;padding:8px 4px;font-weight:900;font-size:13px;animation:pulso 1.6s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+footer{background:#0b2a6b;color:#fff;text-align:center;padding:20px 14px;font-size:19px;font-weight:900;line-height:1.4}
+footer span{display:inline-block;background:#e63946;border-radius:9px;padding:9px 18px;margin-top:10px;font-size:16px}
+.exemplo{text-align:center;color:#666;font-size:12px;font-weight:700;padding:0 12px 14px}
+
+.busca{max-width:1000px;margin:0 auto;padding:0 12px}
+.busca input{width:100%;height:54px;border:3px solid #0b2a6b;border-radius:12px;padding:0 16px;font-size:18px;font-weight:700}
+.categorias{display:flex;gap:8px;overflow-x:auto;padding:12px;max-width:1000px;margin:auto}
+.categorias button{flex:0 0 auto;border:2px solid #0b2a6b;background:#fff;color:#0b2a6b;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:900}
+.categorias button.ativo{background:#0b2a6b;color:#fff}
+.contagem{max-width:1000px;margin:auto;padding:0 14px 10px;font-weight:800;color:#444}
+.vazio{grid-column:1/-1;background:#fff;border-radius:12px;padding:28px;text-align:center;font-size:17px;font-weight:800;line-height:1.5}
+
+.ofertaTag{display:inline-block;background:#e63946;color:#fff;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:900;margin-top:6px}
+.de{color:#888;text-decoration:line-through;font-size:13px;font-weight:800}
+.slideBloco{grid-column:1/-1;background:#0b2a6b;border-radius:14px;padding:14px 10px 12px}
+.slideBloco h2{color:#ffd34d;font-size:19px;text-align:center;margin-bottom:10px}
+.slide{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.slideItem{flex:0 0 132px;scroll-snap-align:start;background:#fff;border-radius:11px;padding:10px;text-align:center;text-decoration:none;color:#14213d}
+.slideItem .foto{font-size:40px}
+.slideItem .nome{min-height:34px;font-size:13px}
+.slideItem .preco{font-size:19px}
+.slideDica{color:#fff;text-align:center;font-size:12px;font-weight:800;margin-top:4px}
+
+.botao{cursor:pointer;border:0;width:100%}
+.carrinhoBtn{position:fixed;right:14px;bottom:16px;z-index:30;background:#0a9b3a;color:#fff;border:0;border-radius:999px;padding:15px 19px;font-size:16px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
+.fundo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}
+.painel{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:20px 20px 0 0;padding:18px;max-height:86vh;overflow:auto;display:none;max-width:680px;margin:auto}
+.painel h2{font-size:23px;margin-bottom:6px}
+.painel .dica{font-weight:700;color:#555;margin-bottom:14px}
+.linha{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e5e5e5;padding:11px 0}
+.linha .info{flex:1}.linha .nome{min-height:0}.linha .valor{font-weight:900;color:#0b2a6b}
+.qtd{display:flex;align-items:center;gap:7px}.qtd button{width:36px;height:36px;border-radius:50%;border:2px solid #0b2a6b;background:#fff;color:#0b2a6b;font-size:20px;font-weight:900}
+.remover{border:0;background:none;color:#b3001b;font-weight:900}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;padding:16px 0}
+.finalizar{width:100%;background:#0a9b3a;color:#fff;border:0;border-radius:12px;padding:16px;font-size:18px;font-weight:900;cursor:pointer}
+.fechar{width:100%;background:#eef3ff;color:#0b2a6b;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:900;margin-top:9px;cursor:pointer}
+.vazioCarrinho{text-align:center;font-weight:800;padding:24px 8px;line-height:1.5}
+</style></head><body>
+<header><div class="loja">LOJA DE CONSTRUÇÃO</div><h1>FERRAMENTAS<br>EM OFERTA</h1><p>Preço bom de verdade, sem enrolação</p></header>
+<div class="aviso">👆 Toque num produto para pedir no WhatsApp</div>
+<div class="busca"><input id="busca" type="search" placeholder="🔎 Pesquisar produto ou código" aria-label="Pesquisar produto ou código" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+<nav class="categorias" id="categorias" aria-label="Categorias"></nav>
+<p class="contagem" id="contagem"></p>
+<main class="grade" id="grade"></main>
+<p class="exemplo">Exemplo de layout — produtos e preços ilustrativos</p>
+<footer>CHAME UM VENDEDOR NO ZAP<br>E VEJA TODAS AS OFERTAS<br><span>CLIQUE AQUI!</span></footer>
+<script>
+var itens=[
+["🔩","Parafuso Sextavado","1/4 x 2 polegadas","0,89","unidade","Ferramentas"],
+["🔧","Chave de Boca","10mm aço cromo","14,90","unidade","Ferramentas"],
+["🪛","Kit Chaves de Fenda","com 6 peças","39,90","kit","Ferramentas","49,90"],
+["🔨","Martelo Unha","27mm cabo madeira","32,90","unidade","Ferramentas"],
+["📏","Trena Métrica","5 metros","19,90","unidade","Ferramentas"],
+["🪚","Serrote Profissional","18 polegadas","54,90","unidade","Ferramentas","69,90"],
+["🧱","Cimento CP-II","saco 50kg","38,90","saco","Construção"],
+["🎨","Tinta Acrílica Branca","galão 3,6L","89,90","galão","Tintas","109,90"],
+["🚿","Registro de Pressão","1/2 polegada","24,90","unidade","Hidráulica"],
+["💡","Lâmpada LED","9W bivolt","8,90","unidade","Elétrica","11,90"],
+["🔌","Tomada Dupla","10A com placa","12,90","unidade","Elétrica"],
+["🪣","Balde de Obra","12 litros reforçado","16,90","unidade","Construção"]];
+var categoriaAtual='Todos';
+function normalizar(t){
+  // Tira acento e iguala letras que soam igual, para quem escreve pelo som:
+  // "xave" acha "chave", "preçao" acha "pressão", "parafuzo" acha "parafuso".
+  return (t||'').toLowerCase()
+    .replace(/ç/g,'s')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/ch/g,'x').replace(/lh/g,'li').replace(/nh/g,'ni')
+    .replace(/ss/g,'s').replace(/rr/g,'r')
+    .replace(/sc(?=[ei])/g,'s')
+    .replace(/g(?=[ei])/g,'j')
+    .replace(/qu/g,'k').replace(/c(?=[aou])/g,'k').replace(/c(?=[ei])/g,'s')
+    .replace(/z/g,'s').replace(/y/g,'i')
+    .replace(/h/g,'')
+    .replace(/ao\b/g,'am');
+}
+function distancia(a,b){
+  var m=a.length,n=b.length,d=[],i,j;
+  for(i=0;i<=m;i++){d[i]=[i];}
+  for(j=0;j<=n;j++){d[0][j]=j;}
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  }
+  return d[m][n];
+}
+function parecido(t,w){
+  if(t.length<4) return false;
+  var limite=t.length>=7?2:1;
+  return Math.abs(t.length-w.length)<=limite && distancia(t,w)<=limite;
+}
+function render(){
+  var termos=normalizar(document.getElementById('busca').value).split(/\s+/).filter(Boolean);
+  var lista=itens.map(function(i,n){return {i:i,cod:String(1001+n)};}).filter(function(x){
+    if(categoriaAtual==='Ofertas' && !x.i[6]) return false;
+    if(categoriaAtual!=='Todos' && categoriaAtual!=='Ofertas' && x.i[5]!==categoriaAtual) return false;
+    var texto=normalizar(x.i[1]+' '+x.i[2]+' '+x.i[5]+' '+x.cod);
+    var palavras=texto.split(/\s+/);
+    return termos.every(function(t){
+      if(texto.indexOf(t)!==-1) return true;
+      if(/^\d+$/.test(t)) return false;
+      return palavras.some(function(w){return parecido(t,w);});
+    });
+  });
+  document.getElementById('contagem').textContent=lista.length+(lista.length===1?' produto encontrado':' produtos encontrados');
+  function card(x){
+    var i=x.i;
+    var oferta=i[6]?'<div class="ofertaTag">OFERTA</div><div class="de">De R$ '+i[6]+'</div>':'';
+    return '<article class="item"><div class="foto">'+i[0]+'</div>'+oferta+'<div class="cod">CÓD. '+x.cod+' • '+i[5]+'</div><div class="nome">'+i[1]+'</div><div class="spec">'+i[2]+'</div><div class="preco"><small>R$</small> '+i[3]+'</div><div class="parc">à vista no Pix • '+i[4]+'</div><button class="botao" type="button" onclick="adicionar(\''+x.cod+'\')">🛒 Adicionar ao pedido</button></article>';
+  }
+  function slide(){
+    var destaque=itens.map(function(i,n){return {i:i,cod:String(1001+n)};}).filter(function(x){return x.i[6];});
+    return '<section class="slideBloco"><h2>⭐ OFERTAS PARA VOCÊ</h2><div class="slide">'+destaque.map(function(x){
+      return '<a class="slideItem" href="#" onclick="adicionar(\''+x.cod+'\');return false"><div class="foto">'+x.i[0]+'</div><div class="nome">'+x.i[1]+'</div><div class="de">De R$ '+x.i[6]+'</div><div class="preco">R$ '+x.i[3]+'</div><div class="botao">🛒 Adicionar</div></a>';
+    }).join('')+'</div><p class="slideDica">Arraste para o lado para ver mais ofertas →</p></section>';
+  }
+  if(!lista.length){
+    document.getElementById('grade').innerHTML='<div class="vazio">Nenhum produto encontrado.<br>Tente outra palavra ou o código do produto.</div>';
+  } else {
+    var html='';
+    lista.forEach(function(x,n){
+      html+=card(x);
+      if(!termos.length && (n+1)%10===0 && n+1<lista.length) html+=slide();
+    });
+    document.getElementById('grade').innerHTML=html;
+  }
+}
+var cats=['Todos'].concat(itens.map(function(i){return i[5];}).filter(function(c,n,a){return a.indexOf(c)===n;})).concat(['Ofertas']);
+document.getElementById('categorias').innerHTML=cats.map(function(c){
+  return '<button type="button" data-cat="'+c+'" class="'+(c==='Todos'?'ativo':'')+'">'+c+'</button>';
+}).join('');
+document.getElementById('categorias').addEventListener('click',function(e){
+  var b=e.target.closest('[data-cat]'); if(!b) return;
+  categoriaAtual=b.dataset.cat;
+  document.querySelectorAll('#categorias button').forEach(function(x){x.classList.toggle('ativo',x===b);});
+  render();
+});
+document.getElementById('busca').addEventListener('input',render);
+render();
+
+var WHATSAPP_LOJA='5500000000000'; // trocar pelo numero real da loja
+var carrinho={};
+function precoNumero(v){return parseFloat(String(v).replace('.','').replace(',','.'))||0;}
+function dinheiro(v){return 'R$ '+v.toFixed(2).replace('.',',');}
+function itemPorCodigo(cod){var n=parseInt(cod,10)-1001;return itens[n];}
+function adicionar(cod){carrinho[cod]=(carrinho[cod]||0)+1;atualizarCarrinho();}
+function mudarQtd(cod,delta){carrinho[cod]=(carrinho[cod]||0)+delta;if(carrinho[cod]<=0)delete carrinho[cod];atualizarCarrinho();}
+function removerItem(cod){delete carrinho[cod];atualizarCarrinho();}
+function atualizarCarrinho(){
+  var cods=Object.keys(carrinho);
+  var qtd=cods.reduce(function(t,c){return t+carrinho[c];},0);
+  var total=cods.reduce(function(t,c){return t+precoNumero(itemPorCodigo(c)[3])*carrinho[c];},0);
+  document.getElementById('abrirCarrinho').textContent='🛒 Meu pedido ('+qtd+')';
+  document.getElementById('totalCarrinho').textContent=dinheiro(total);
+  document.getElementById('listaCarrinho').innerHTML=cods.length?cods.map(function(c){
+    var i=itemPorCodigo(c);
+    return '<div class="linha"><div class="info"><div class="nome">'+i[1]+'</div><div>Cód. '+c+' • '+dinheiro(precoNumero(i[3]))+'</div><button class="remover" type="button" onclick="removerItem(\''+c+'\')">Remover</button></div><div class="qtd"><button type="button" onclick="mudarQtd(\''+c+'\',-1)">−</button><strong>'+carrinho[c]+'</strong><button type="button" onclick="mudarQtd(\''+c+'\',1)">+</button></div><div class="valor">'+dinheiro(precoNumero(i[3])*carrinho[c])+'</div></div>';
+  }).join(''):'<div class="vazioCarrinho">Seu pedido está vazio.<br>Toque em “Adicionar ao pedido” num produto.</div>';
+}
+function abrirFechar(abrir){
+  document.getElementById('fundo').style.display=abrir?'block':'none';
+  document.getElementById('painel').style.display=abrir?'block':'none';
+}
+document.getElementById('abrirCarrinho').addEventListener('click',function(){abrirFechar(true);});
+document.getElementById('fecharCarrinho').addEventListener('click',function(){abrirFechar(false);});
+document.getElementById('fundo').addEventListener('click',function(){abrirFechar(false);});
+document.getElementById('finalizar').addEventListener('click',function(){
+  var cods=Object.keys(carrinho);
+  if(!cods.length){alert('Seu pedido está vazio. Adicione um produto primeiro.');return;}
+  var total=0;
+  var linhas=cods.map(function(c){
+    var i=itemPorCodigo(c);var sub=precoNumero(i[3])*carrinho[c];total+=sub;
+    return '• '+carrinho[c]+'x '+i[1]+' (cód. '+c+') — '+dinheiro(sub);
+  });
+  var texto='Olá! Quero fazer este pedido pelo catálogo:\n\n'+linhas.join('\n')+'\n\nTotal: '+dinheiro(total);
+  window.open('https://wa.me/'+WHATSAPP_LOJA+'?text='+encodeURIComponent(texto),'_blank');
+});
+atualizarCarrinho();
+</script>
+<button class="carrinhoBtn" id="abrirCarrinho" type="button">🛒 Meu pedido (0)</button>
+<div class="fundo" id="fundo"></div>
+<section class="painel" id="painel" aria-label="Meu pedido">
+<h2>🛒 Meu pedido</h2>
+<p class="dica">Confira os itens. Ao finalizar, a lista vai para o WhatsApp da loja.</p>
+<div id="listaCarrinho"></div>
+<div class="total"><span>Total</span><span id="totalCarrinho">R$ 0,00</span></div>
+<button class="finalizar" id="finalizar" type="button">Finalizar no WhatsApp</button>
+<button class="fechar" id="fecharCarrinho" type="button">Continuar escolhendo</button>
+</section>
+</body></html>

@@ -164,7 +164,7 @@ function render(){
   function card(x){
     var i=x.i;
     var oferta=i[6]?'<div class="ofertaTag">OFERTA</div><div class="de">De R$ '+i[6]+'</div>':'';
-    return '<article class="item" onclick="abrirProduto(\''+x.cod+'\')"><div class="foto">'+i[0]+'</div>'+oferta+'<div class="cod">CÓD. '+x.cod+' • '+i[5]+'</div><div class="nome">'+i[1]+'</div><div class="spec">'+i[2]+'</div><div class="preco"><small>R$</small> '+i[3]+'</div><div class="parc">à vista no Pix • '+i[4]+'</div><button class="botao" type="button" onclick="event.stopPropagation();adicionar(\''+x.cod+'\')">🛒 Adicionar ao pedido</button><button class="compartilhar" type="button" onclick="event.stopPropagation();compartilhar(\''+x.cod+'\')">↗ Compartilhar</button></article>';
+    return '<article class="item" onclick="abrirProduto(\''+x.cod+'\')"><div class="foto">'+i[0]+'</div>'+oferta+'<div class="cod">CÓD. '+x.cod+' • '+i[5]+'</div><div class="nome">'+i[1]+'</div><div class="spec">'+i[2]+'</div><div class="preco"><small>R$</small> '+i[3]+'</div><div class="parc">à vista no Pix • '+i[4]+'</div><button class="botao" type="button" onclick="event.stopPropagation();adicionar(\''+x.cod+'\')">🛒 Adicionar ao pedido</button></article>';
   }
   function slide(){
     var destaque=itens.map(function(i,n){return {i:i,cod:String(1001+n)};}).filter(function(x){return x.i[6];});
